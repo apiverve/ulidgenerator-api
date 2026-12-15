@@ -1,7 +1,7 @@
 ULID Generator API
 ============
 
-ULID Generator creates Universally Unique Lexicographically Sortable Identifiers that order records chronologically. Pass an optional batch count and millisecond timestamp to produce 26-character collision-resistant unique IDs with format details.
+ULID Generator creates Universally Unique Lexicographically Sortable Identifiers that order records chronologically. Pass an optional batch count and timestamp (Unix milliseconds or seconds, or an ISO 8601 date) to produce 26-character collision-resistant unique IDs with format details.
 
 
 [![NuGet version](https://img.shields.io/nuget/v/APIVerve.API.ULIDGenerator.svg)](https://www.nuget.org/packages/APIVerve.API.ULIDGenerator)
@@ -61,7 +61,7 @@ class Program
 
         var queryOptions = new ULIDGeneratorQueryOptions {
             Count = 1,
-            Timestamp = 1609459200000
+            Timestamp = "1609459200000"
         };
 
         // Make the API call
@@ -126,7 +126,7 @@ public class Example
 
         var queryOptions = new ULIDGeneratorQueryOptions {
             Count = 1,
-            Timestamp = 1609459200000
+            Timestamp = "1609459200000"
         };
 
         var response = await apiClient.ExecuteAsync(queryOptions);
@@ -159,7 +159,7 @@ public class Example
 
         var queryOptions = new ULIDGeneratorQueryOptions {
             Count = 1,
-            Timestamp = 1609459200000
+            Timestamp = "1609459200000"
         };
 
         var response = apiClient.Execute(queryOptions);
@@ -197,7 +197,7 @@ public class Example
 
         var queryOptions = new ULIDGeneratorQueryOptions {
             Count = 1,
-            Timestamp = 1609459200000
+            Timestamp = "1609459200000"
         };
 
         try
@@ -254,7 +254,7 @@ public class Example
 
         var queryOptions = new ULIDGeneratorQueryOptions {
             Count = 1,
-            Timestamp = 1609459200000
+            Timestamp = "1609459200000"
         };
 
         try
@@ -296,7 +296,7 @@ apiClient.AddCustomHeader("X-Request-ID", Guid.NewGuid().ToString());
 
 var queryOptions = new ULIDGeneratorQueryOptions {
     Count = 1,
-    Timestamp = 1609459200000
+    Timestamp = "1609459200000"
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -323,7 +323,7 @@ apiClient.SetLogger(message =>
 
 var queryOptions = new ULIDGeneratorQueryOptions {
     Count = 1,
-    Timestamp = 1609459200000
+    Timestamp = "1609459200000"
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -342,7 +342,7 @@ apiClient.SetRetryDelay(1500);        // Wait 1.5 seconds between retries (defau
 
 var queryOptions = new ULIDGeneratorQueryOptions {
     Count = 1,
-    Timestamp = 1609459200000
+    Timestamp = "1609459200000"
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -355,7 +355,7 @@ The API client implements `IDisposable` for proper resource cleanup:
 ```csharp
 var queryOptions = new ULIDGeneratorQueryOptions {
     Count = 1,
-    Timestamp = 1609459200000
+    Timestamp = "1609459200000"
 };
 
 using (var apiClient = new ULIDGeneratorAPIClient("[YOUR_API_KEY]"))
@@ -376,14 +376,15 @@ using (var apiClient = new ULIDGeneratorAPIClient("[YOUR_API_KEY]"))
   "error": null,
   "data": {
     "ulids": [
-      "01KCMMK564DMMCC17AVBZTVNT1",
-      "01KCMMK565ZE4681DFAEWBF95G",
-      "01KCMMK566K1REYH0JEK4Q8DKW",
-      "01KCMMK5670W9EHFNX76R8FKWH",
-      "01KCMMK568SFRY6DCZTZYMR66Y"
+      "01M9E94C2WMS65NKBJR964DBPW",
+      "01M9E94C2WMS65NKBJR964DBPX",
+      "01M9E94C2WMS65NKBJR964DBPY",
+      "01M9E94C2WMS65NKBJR964DBPZ",
+      "01M9E94C2WMS65NKBJR964DBQ0"
     ],
     "count": 5,
-    "timestamp": 1765924246724,
+    "timestamp": 1796849414236,
+    "timestamp_unit": "milliseconds",
     "format": "26 characters (10 timestamp + 16 random)",
     "sortable": true,
     "case_insensitive": true

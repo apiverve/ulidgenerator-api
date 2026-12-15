@@ -68,7 +68,7 @@ namespace APIVerve.API.ULIDGenerator
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
             { "count", new ValidationRule { Type = "integer", Required = false, Min = 1, Max = 100 } },
-            { "timestamp", new ValidationRule { Type = "integer", Required = false } }
+            { "timestamp", new ValidationRule { Type = "string", Required = false } }
         };
 
         /// <summary>Format validation patterns</summary>

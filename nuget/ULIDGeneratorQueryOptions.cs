@@ -17,9 +17,9 @@ namespace APIVerve.API.ULIDGenerator
         public int? Count { get; set; }
 
         /// <summary>
-        /// Custom timestamp in milliseconds (optional, uses current time if not specified)
+        /// Custom time for the ULID (optional, uses current time if not specified): Unix milliseconds, Unix seconds (any value under 100000000000 is read as seconds), or an ISO 8601 date such as 2024-01-15T10:30:00Z
         /// </summary>
         [JsonProperty("timestamp")]
-        public int? Timestamp { get; set; }
+        public string Timestamp { get; set; }
     }
 }

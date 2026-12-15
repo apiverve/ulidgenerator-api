@@ -41,6 +41,9 @@ namespace APIVerve.API.ULIDGenerator
         [JsonProperty("timestamp")]
         public long? Timestamp { get; set; }
 
+        [JsonProperty("timestamp_unit")]
+        public string TimestampUnit { get; set; }
+
         [JsonProperty("format")]
         public string Format { get; set; }
 
