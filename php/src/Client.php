@@ -15,7 +15,7 @@ use APIVerve\Ulidgenerator\Exceptions\ValidationException;
  * @example Basic usage
  * ```php
  * $client = new Client('your_api_key');
- * $response = $client->execute(['count' => 1, 'timestamp' => 1609459200000]);
+ * $response = $client->execute(['count' => 1, 'timestamp' => '1609459200000']);
  * print_r($response);
  * ```
  *
@@ -35,7 +35,7 @@ class Client
      */
     private const VALIDATION_RULES = [
         'count' => ['type' => 'integer', 'required' => false, 'min' => 1, 'max' => 100],
-        'timestamp' => ['type' => 'integer', 'required' => false]
+        'timestamp' => ['type' => 'string', 'required' => false]
     ];
 
     /**
