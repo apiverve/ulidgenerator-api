@@ -30,7 +30,7 @@ class ulidgeneratorWrapper {
         this.baseURL = 'https://api.apiverve.com/v1/ulidgenerator';
 
         // Validation rules for parameters (generated from schema)
-        this.validationRules = {"count":{"type":"integer","required":false,"min":1,"max":100,"default":1},"timestamp":{"type":"integer","required":false}};
+        this.validationRules = {"count":{"type":"integer","required":false,"min":1,"max":100,"default":1},"timestamp":{"type":"string","required":false}};
     }
 
     /**

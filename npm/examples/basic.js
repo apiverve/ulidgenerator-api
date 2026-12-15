@@ -16,7 +16,7 @@ const api = new ulidgeneratorAPI({
 // Example query
 var query = {
   count: 1,
-  timestamp: 1609459200000
+  timestamp: "1609459200000"
 };
 
 // Make the API request using callback

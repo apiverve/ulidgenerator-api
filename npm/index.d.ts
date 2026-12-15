@@ -28,6 +28,7 @@ declare module '@apiverve/ulidgenerator' {
       ulids:           (null | string)[];
       count:           number | null;
       timestamp:       number | null;
+      timestampUnit:   null | string;
       format:          null | string;
       sortable:        boolean | null;
       caseInsensitive: boolean | null;

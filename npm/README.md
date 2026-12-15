@@ -1,6 +1,6 @@
 # ULID Generator API
 
-ULID Generator creates Universally Unique Lexicographically Sortable Identifiers that order records chronologically. Pass an optional batch count and millisecond timestamp to produce 26-character collision-resistant unique IDs with format details.
+ULID Generator creates Universally Unique Lexicographically Sortable Identifiers that order records chronologically. Pass an optional batch count and timestamp (Unix milliseconds or seconds, or an ISO 8601 date) to produce 26-character collision-resistant unique IDs with format details.
 
 [![npm version](https://img.shields.io/npm/v/@apiverve/ulidgenerator.svg)](https://www.npmjs.com/package/@apiverve/ulidgenerator)
 
@@ -58,7 +58,7 @@ Using the API is simple. All you have to do is make a request. The API will retu
 ```javascript
 var query = {
   count: 1,
-  timestamp: 1609459200000
+  timestamp: "1609459200000"
 };
 
 api.execute(query, function (error, data) {
@@ -79,7 +79,7 @@ You can also use promises to make requests. The API returns a promise that you c
 ```javascript
 var query = {
   count: 1,
-  timestamp: 1609459200000
+  timestamp: "1609459200000"
 };
 
 api.execute(query)
@@ -101,7 +101,7 @@ You can also use async/await to make requests. The API returns a promise that yo
 async function makeRequest() {
     var query = {
   count: 1,
-  timestamp: 1609459200000
+  timestamp: "1609459200000"
 };
 
     try {
@@ -123,14 +123,15 @@ async function makeRequest() {
   "error": null,
   "data": {
     "ulids": [
-      "01KCMMK564DMMCC17AVBZTVNT1",
-      "01KCMMK565ZE4681DFAEWBF95G",
-      "01KCMMK566K1REYH0JEK4Q8DKW",
-      "01KCMMK5670W9EHFNX76R8FKWH",
-      "01KCMMK568SFRY6DCZTZYMR66Y"
+      "01M9E94C2WMS65NKBJR964DBPW",
+      "01M9E94C2WMS65NKBJR964DBPX",
+      "01M9E94C2WMS65NKBJR964DBPY",
+      "01M9E94C2WMS65NKBJR964DBPZ",
+      "01M9E94C2WMS65NKBJR964DBQ0"
     ],
     "count": 5,
-    "timestamp": 1765924246724,
+    "timestamp": 1796849414236,
+    "timestamp_unit": "milliseconds",
     "format": "26 characters (10 timestamp + 16 random)",
     "sortable": true,
     "case_insensitive": true
