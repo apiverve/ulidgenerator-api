@@ -59,6 +59,7 @@ class UlidgeneratorData {
   List<String>? ulids;
   num? count;
   num? timestamp;
+  String? timestampUnit;
   String? format;
   bool? sortable;
   bool? caseInsensitive;
@@ -67,6 +68,7 @@ class UlidgeneratorData {
     this.ulids,
     this.count,
     this.timestamp,
+    this.timestampUnit,
     this.format,
     this.sortable,
     this.caseInsensitive,
@@ -76,6 +78,7 @@ class UlidgeneratorData {
       ulids: (json['ulids'] as List?)?.cast<String>(),
       count: json['count'],
       timestamp: json['timestamp'],
+      timestampUnit: json['timestamp_unit'],
       format: json['format'],
       sortable: json['sortable'],
       caseInsensitive: json['case_insensitive'],
@@ -84,7 +87,7 @@ class UlidgeneratorData {
 
 class UlidgeneratorRequest {
   int? count;
-  int? timestamp;
+  String? timestamp;
 
   UlidgeneratorRequest({
     this.count,

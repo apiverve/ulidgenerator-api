@@ -50,7 +50,7 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [count] - Number of ULIDs to generate [min: 1, max: 100]
-/// * [timestamp] - Custom timestamp in milliseconds (optional, uses current time if not specified)
+/// * [timestamp] - Custom time for the ULID (optional, uses current time if not specified): Unix milliseconds, Unix seconds (any value under 100000000000 is read as seconds), or an ISO 8601 date such as 2024-01-15T10:30:00Z
 class UlidgeneratorClient {
   final String apiKey;
   final String baseUrl;
@@ -59,7 +59,7 @@ class UlidgeneratorClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'count': ValidationRule(type: 'integer', required: false, min: 1, max: 100),
-    'timestamp': ValidationRule(type: 'integer', required: false),
+    'timestamp': ValidationRule(type: 'string', required: false),
   };
 
   UlidgeneratorClient(this.apiKey, {

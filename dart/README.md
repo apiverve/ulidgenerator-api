@@ -1,6 +1,6 @@
 # ULID Generator API - Dart/Flutter Client
 
-ULID Generator creates Universally Unique Lexicographically Sortable Identifiers that order records chronologically. Pass an optional batch count and millisecond timestamp to produce 26-character collision-resistant unique IDs with format details.
+ULID Generator creates Universally Unique Lexicographically Sortable Identifiers that order records chronologically. Pass an optional batch count and timestamp (Unix milliseconds or seconds, or an ISO 8601 date) to produce 26-character collision-resistant unique IDs with format details.
 
 [![pub package](https://img.shields.io/pub/v/apiverve_ulidgenerator.svg)](https://pub.dev/packages/apiverve_ulidgenerator)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_ulidgenerator: ^1.2.7
+  apiverve_ulidgenerator: ^1.2.8
 ```
 
 Then run:
@@ -35,7 +35,7 @@ void main() async {
   try {
     final response = await client.execute({
       'count': 1,
-      'timestamp': 1609459200000
+      'timestamp': '1609459200000'
     });
 
     print('Status: ${response.status}');
@@ -54,14 +54,15 @@ void main() async {
   "error": null,
   "data": {
     "ulids": [
-      "01KCMMK564DMMCC17AVBZTVNT1",
-      "01KCMMK565ZE4681DFAEWBF95G",
-      "01KCMMK566K1REYH0JEK4Q8DKW",
-      "01KCMMK5670W9EHFNX76R8FKWH",
-      "01KCMMK568SFRY6DCZTZYMR66Y"
+      "01M9E94C2WMS65NKBJR964DBPW",
+      "01M9E94C2WMS65NKBJR964DBPX",
+      "01M9E94C2WMS65NKBJR964DBPY",
+      "01M9E94C2WMS65NKBJR964DBPZ",
+      "01M9E94C2WMS65NKBJR964DBQ0"
     ],
     "count": 5,
-    "timestamp": 1765924246724,
+    "timestamp": 1796849414236,
+    "timestamp_unit": "milliseconds",
     "format": "26 characters (10 timestamp + 16 random)",
     "sortable": true,
     "case_insensitive": true
