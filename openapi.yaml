@@ -4,8 +4,8 @@ info:
   description: >-
     ULID Generator creates Universally Unique Lexicographically Sortable
     Identifiers that order records chronologically. Pass an optional batch count
-    and millisecond timestamp to produce 26-character collision-resistant unique
-    IDs with format details.
+    and timestamp (Unix milliseconds or seconds, or an ISO 8601 date) to produce
+    26-character collision-resistant unique IDs with format details.
   termsOfService: https://apiverve.com/terms/
   contact:
     name: APIVerve Support
@@ -34,11 +34,13 @@ paths:
         - name: timestamp
           in: query
           schema:
-            type: integer
+            type: string
           required: false
           description: >-
-            Custom timestamp in milliseconds (optional, uses current time if not
-            specified)
+            Custom time for the ULID (optional, uses current time if not
+            specified): Unix milliseconds, Unix seconds (any value under
+            100000000000 is read as seconds), or an ISO 8601 date such as
+            2024-01-15T10:30:00Z
           example: 1609459200000
       responses:
         '200':
@@ -62,13 +64,14 @@ paths:
                 error: null
                 data:
                   ulids:
-                    - 01KCMMK564DMMCC17AVBZTVNT1
-                    - 01KCMMK565ZE4681DFAEWBF95G
-                    - 01KCMMK566K1REYH0JEK4Q8DKW
-                    - 01KCMMK5670W9EHFNX76R8FKWH
-                    - 01KCMMK568SFRY6DCZTZYMR66Y
+                    - 01M9E94C2WMS65NKBJR964DBPW
+                    - 01M9E94C2WMS65NKBJR964DBPX
+                    - 01M9E94C2WMS65NKBJR964DBPY
+                    - 01M9E94C2WMS65NKBJR964DBPZ
+                    - 01M9E94C2WMS65NKBJR964DBQ0
                   count: 5
-                  timestamp: 1765924246724
+                  timestamp: 1796849414236
+                  timestamp_unit: milliseconds
                   format: 26 characters (10 timestamp + 16 random)
                   sortable: true
                   case_insensitive: true

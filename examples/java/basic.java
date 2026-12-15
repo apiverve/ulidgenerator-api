@@ -15,7 +15,7 @@ public class BasicExample {
             // Query parameters
             Map&lt;String, Object&gt; parameters &#x3D; new HashMap&lt;&gt;();
         parameters.put(&quot;count&quot;, 5);
-        parameters.put(&quot;timestamp&quot;, 1609459200000);
+        parameters.put(&quot;timestamp&quot;, &quot;1609459200000&quot;);
 
             // Execute the API request
             APIResponse response = client.execute(parameters);

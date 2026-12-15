@@ -1,6 +1,6 @@
 # [ULID Generator API](https://apiverve.com/marketplace/ulidgenerator?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-ULID Generator creates Universally Unique Lexicographically Sortable Identifiers that order records chronologically. Pass an optional batch count and millisecond timestamp to produce 26-character collision-resistant unique IDs with format details.
+ULID Generator creates Universally Unique Lexicographically Sortable Identifiers that order records chronologically. Pass an optional batch count and timestamp (Unix milliseconds or seconds, or an ISO 8601 date) to produce 26-character collision-resistant unique IDs with format details.
 
 The ULID Generator API provides a simple, reliable way to integrate ulid generator functionality into your applications. Built for developers who need production-ready ulid generator capabilities without the complexity of building from scratch.
 
@@ -32,7 +32,7 @@ async function callULIDGeneratorAPI() {
     try {
         const params = new URLSearchParams({
             count: 5,
-            timestamp: 1609459200000
+            timestamp: '1609459200000'
         });
 
         const response = await fetch(`https://api.apiverve.com/v1/ulidgenerator?${params}`, {
@@ -213,14 +213,15 @@ A real response from the ULID Generator API:
   "error": null,
   "data": {
     "ulids": [
-      "01KCMMK564DMMCC17AVBZTVNT1",
-      "01KCMMK565ZE4681DFAEWBF95G",
-      "01KCMMK566K1REYH0JEK4Q8DKW",
-      "01KCMMK5670W9EHFNX76R8FKWH",
-      "01KCMMK568SFRY6DCZTZYMR66Y"
+      "01M9E94C2WMS65NKBJR964DBPW",
+      "01M9E94C2WMS65NKBJR964DBPX",
+      "01M9E94C2WMS65NKBJR964DBPY",
+      "01M9E94C2WMS65NKBJR964DBPZ",
+      "01M9E94C2WMS65NKBJR964DBQ0"
     ],
     "count": 5,
-    "timestamp": 1765924246724,
+    "timestamp": 1796849414236,
+    "timestamp_unit": "milliseconds",
     "format": "26 characters (10 timestamp + 16 random)",
     "sortable": true,
     "case_insensitive": true

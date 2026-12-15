@@ -18,7 +18,7 @@ def call_ulidgenerator_api():
     """
     try:
         # Query parameters
-        params &#x3D; {&#x27;count&#x27;: 5, &#x27;timestamp&#x27;: 1609459200000}
+        params &#x3D; {&#x27;count&#x27;: 5, &#x27;timestamp&#x27;: &#x27;1609459200000&#x27;}
 
         headers = {
             'x-api-key': API_KEY

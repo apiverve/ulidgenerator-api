@@ -16,7 +16,7 @@ async function callULIDGeneratorAPI() {
     // Query parameters
     const params &#x3D; new URLSearchParams({
             count: 5,
-            timestamp: 1609459200000
+            timestamp: &#x27;1609459200000&#x27;
         });
 
     const response = await fetch(`${API_URL}?${params}`, {
